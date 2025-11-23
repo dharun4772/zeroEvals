@@ -1,0 +1,14 @@
+# eval0 base requirements
+#
+# The core eval0 library has no hard runtime dependencies beyond Python >= 3.10.
+# All third‑party integrations are optional. Uncomment the lines below as needed.
+#
+# Optional: spoon.ai integration (LLM judging, callback-based TTFT/TTLT)
+# spoon-ai-sdk>=0.0.0
+#
+# Optional: higher‑quality semantic similarity and classic NLP metrics
+# sentence-transformers>=3.0.1
+# sacrebleu>=2.4.2
+# rouge-score>=0.1.2
+
+

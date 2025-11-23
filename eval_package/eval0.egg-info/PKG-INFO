@@ -1,0 +1,71 @@
+Metadata-Version: 2.4
+Name: eval0
+Version: 0.1.0
+Summary: Open evaluation toolkit for LLM agents, RAG, tool use, and UX metrics
+Author: Eval0 Contributors
+License: MIT
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+Provides-Extra: nlp
+
+# eval0
+
+Open evaluation toolkit for LLM agents, RAG systems, tool use, citations, and UX.
+
+- Pure-Python, minimal deps, works standalone.
+- Optional helpers to consume `spoon_ai` streaming events for TTFT/TTLT.
+
+## Install
+
+```bash
+pip install -e ./eval0
+```
+
+## Quickstart
+
+```python
+from eval0.metrics import rag, generation, tooluse, nlp, citation, ux
+
+# RAG
+recall, precision = rag.context_recall_precision(
+    retrieved_items=["a","b","c"],
+    ground_truth_items=["a","x"]
+)
+mrr = rag.mrr([["a","b","c"]], [["a"]])
+ndcg = rag.ndcg([["a","b","c"]], [[("a", 3), ("x", 2)]], k=3)
+
+# Generation
+acc = generation.answer_accuracy("Paris", "paris", normalize=True)
+
+# Tool use
+scores = tooluse.tool_call_prf1(
+    predicted=[{"name":"search","args":{"q":"neo"}}],
+    gold=[{"name":"search","args":{"q":"neo"}}],
+    match_on_args=False
+)
+
+# NLP
+bleu = nlp.bleu(["the cat is on the mat"], ["the cat is on mat"])
+rouge = nlp.rouge_l_f1("the cat is on the mat", "the cat is on mat")
+sim = nlp.semantic_similarity(
+    "a quick brown fox", "a fast brown fox",
+    encoder=None  # provide your own encoder(text)->vector for best results
+)
+
+# Citation
+cit = citation.citation_prf1(
+    predicted=["doi:10.1/abc", "https://x/y"],
+    gold=["doi:10.1/abc"]
+)
+
+# UX (if you have spoon_ai events)
+# ttft_ms, ttlt_ms = ux.ttft_ttlt_from_spoon_events(events)
+```
+
+## Design
+
+- All metrics are pure functions with clear IO.
+- BLEU/ROUGE-L and similarity have lightweight default implementations; you can plug in stronger libraries.
+- TTFT/TTLT parser accepts `spoon_ai` ChatBot `astream_events()` outputs.
+
+

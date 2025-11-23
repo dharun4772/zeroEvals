@@ -1,0 +1,22 @@
+[project]
+name = "eval0"
+version = "0.1.0"
+description = "Open evaluation toolkit for LLM agents, RAG, tool use, and UX metrics"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Eval0 Contributors" }]
+dependencies = [
+  # Optional: spoon_ai is used at runtime only if you use tracing helpers
+]
+
+[project.optional-dependencies]
+nlp = [
+]
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["eval0", "eval0_prompts"]
